@@ -43,13 +43,20 @@ Thumbs.db
 *.mov
 *.mkv
 
-# Configuration
-pool_config.json
-config.json
-
 # YOLO Models
 *.pt
 *.onnx
 *.engine
 runs/
 ultralytics/
+
+# PoolGuard
+out/
+sim/videos/
+sim/synth/
+zone.json
+.pytest_cache/
+.ruff_cache/
+
+# Synthetic scenarios are part of the test suite
+!sim/synthetic/*.mp4

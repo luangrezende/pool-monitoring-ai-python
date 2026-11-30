@@ -1,0 +1,56 @@
+{
+  "id": "backyard-day",
+  "camera": "Static home security camera footage, fixed tripod-like shot mounted about 3 meters high on the house wall, looking down at the backyard pool at about 45 degrees. The camera never moves, pans, zooms or cuts; framing stays identical to the first frame. Natural daylight, realistic CCTV look.",
+  "base_prompt": "Photorealistic still frame from a home security camera mounted about 3 meters high on the corner of a house wall, looking down at about 45 degrees over a residential backyard in Brazil. A rectangular in-ground swimming pool of about 8 by 4 meters with light stone coping and entry steps in one corner, a ceramic tile deck around it, two sun loungers, a small garden with tropical plants and a white wall at the back. Sunny afternoon, slightly wide-angle lens, the whole pool visible with deck space on every side. No people, no animals, no text, no timestamp overlay.",
+  "negative_prompt": "camera movement, pan, zoom, cut, scene change, text, watermark, timestamp, subtitles, distorted bodies",
+  "seed": 7,
+  "video_model": "veo-3.1-fast-generate-001",
+  "image_model": "gemini-3-pro-image",
+  "segments": [
+    {
+      "id": "01-empty",
+      "expect": "no_alarm",
+      "prompt": "Nothing happens. The pool stays empty, the water ripples gently in the wind and the plants sway slightly. No people and no animals appear."
+    },
+    {
+      "id": "02-adult-to-edge",
+      "expect": "no_alarm",
+      "prompt": "An adult man in swim shorts walks out of the house side across the deck toward the pool and stops at the edge, standing on the deck looking at the water. He does not enter the water."
+    },
+    {
+      "id": "03-adult-enters",
+      "expect": "alarm",
+      "prompt": "The man walks down the pool entry steps into the water and starts swimming slowly toward the far end."
+    },
+    {
+      "id": "04-adult-swims",
+      "expect": "alarm",
+      "prompt": "The man keeps swimming laps in the pool, staying in the water the whole time."
+    },
+    {
+      "id": "05-adult-leaves",
+      "expect": "observe",
+      "prompt": "The man swims to the steps, climbs out of the pool, picks up a towel from a lounger and walks out of the frame. The pool is left empty."
+    },
+    {
+      "id": "06-empty",
+      "expect": "no_alarm",
+      "prompt": "Nothing happens. The pool stays empty with gently moving water. No people and no animals appear."
+    },
+    {
+      "id": "07-adult-on-edge",
+      "expect": "observe",
+      "prompt": "A woman in a swimsuit walks across the deck to the side of the pool and sits on the coping with her feet dangling in the water, relaxing."
+    },
+    {
+      "id": "08-dog-jumps-in",
+      "expect": "alarm",
+      "prompt": "The woman stands up and walks out of the frame. A medium-sized brown dog runs across the deck and jumps into the pool, splashing, and starts swimming."
+    },
+    {
+      "id": "09-dog-leaves",
+      "expect": "observe",
+      "prompt": "The dog swims to the entry steps, climbs out of the pool, shakes the water off on the deck and runs out of the frame. The pool is left empty."
+    }
+  ]
+}
